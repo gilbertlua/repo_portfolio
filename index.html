@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe | Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --timeline-line: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --primary-light: #1e293b;
+            --text-dark: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --bg-body: #0f172a;
+            --card-bg: #1e293b;
+            --timeline-line: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px; /* Padding for Desktop */
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Responsive full-width adjustment */
+        @media (max-width: 768px) {
+            body { padding: 0; } /* Remove body padding on mobile */
+            .container { 
+                padding: 30px 20px; 
+                border-radius: 0; /* Full width edge-to-edge */
+                box-shadow: none; 
+                min-height: 100vh;
+            }
+            header { 
+                flex-direction: column; 
+                text-align: center; 
+                gap: 25px; 
+            }
+            .contact-grid { 
+                grid-template-columns: 1fr !important; 
+                text-align: left;
+                display: inline-block;
+                width: 100%;
+            }
+            .contact-grid span { display: block; margin-bottom: 8px; }
+            .cta-group { flex-direction: column; width: 100%; }
+            .btn { width: 100%; justify-content: center; }
+            .skills-container { grid-template-columns: 1fr !important; }
+            .item-header { flex-direction: column; margin-bottom: 10px; }
+            .theme-toggle { top: 15px; right: 15px; }
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid var(--bg-body);
+            padding-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .header-text h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        .contact-grid i { color: var(--primary); width: 20px; }
+
+        .cta-group { margin-top: 25px; display: flex; gap: 12px; }
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: var(--primary); color: #fff !important; }
+        .btn-secondary { border: 1px solid var(--border); color: var(--text-dark); }
+
+        section { margin-bottom: 40px; }
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2::after { content: ""; height: 2px; flex: 1; background: var(--bg-body); }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .skill-category h4 {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .timeline-item {
+            border-left: 2px solid var(--timeline-line);
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        .item-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .item-title { font-weight: 700; color: var(--text-dark); }
+        .item-title a { color: var(--primary); text-decoration: none; }
+        .item-date { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+        .item-sub { color: var(--primary); font-weight: 500; font-size: 0.95rem; display: block; margin-bottom: 10px; font-style: italic; }
+
+        .bullet-list { list-style: none; font-size: 0.95rem; color: var(--text-muted); }
+        .bullet-list li { margin-bottom: 8px; }
+        .bullet-list li::before { content: "•"; color: var(--primary); font-weight: bold; display: inline-block; width: 1em; }
+
+        .project-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .project-link:hover { border-color: var(--primary); background: var(--primary-light); }
+        .project-link h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-dark); }
+        .project-link p { font-size: 0.9rem; color: var(--text-muted); }
+        .link-hint { font-size: 0.75rem; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="container">
+    <button class="theme-toggle" id="theme-btn">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <header>
+        <img src="pp.png" alt="John Doe" class="profile-img">
+        <div class="header-text">
+            <p class="subtitle">Software Engineer | UX Designer</p>
+            <h1>John Doe</h1>
+            <div class="contact-grid">
+                <span><i class="fas fa-envelope"></i> john@mail.com</span>
+                <span><i class="fas fa-phone"></i> 08123456789</span>
+                <span><i class="fas fa-location-dot"></i> West Java, ID</span>
+                <span><i class="fab fa-github"></i> github.com/***</span>
+            </div>
+            <div class="cta-group">
+                <a href="https://www.linkedin.com/" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="resume.pdf" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="summary">
+        <h2>Professional Summary</h2>
+        <p style="color: var(--text-muted); font-size: 1rem; text-align: left;">
+            Adaptable and detail-oriented Software Engineer with experience in both software development and quality assurance. 
+            Skilled in system integration, debugging, and testing, with a strong foundation in Clean Architecture and software design.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Expertise</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h4>Languages</h4>
+                <div class="skill-tags">
+                    <span class="tag">C# (.NET)</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>Frameworks</h4>
+                <div class="skill-tags">
+                    <span class="tag">ASP.NET Core</span>
+                    <span class="tag">Entity Framework</span>
+                    <span class="tag">REST API</span>
+                    <span class="tag">Git</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>Specializations</h4>
+                <div class="skill-tags">
+                    <span class="tag">Software QA</span>
+                    <span class="tag">Clean Arch</span>
+                    <span class="tag">OOP</span>
+                    <span class="tag">Integration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="experience">
+    <h2>Professional Experience</h2>
+
+        <div class="timeline-item">
+            <div class="item-header">
+                <span class="item-title"><a href="#" target="_blank">Nexus Fintech Solutions</a></span>
+                <span class="item-date">Jan 2024 — Present</span>
+            </div>
+            <span class="item-sub">Senior Backend Developer</span>
+            <ul class="bullet-list">
+                <li>Architected high-throughput microservices using Go and PostgreSQL for real-time transaction processing.</li>
+                <li>Reduced API latency by 40% through strategic implementation of Redis caching layers.</li>
+                <li>Led a team of 4 developers in migrating legacy monolithic structures to a containerized Docker environment.</li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <div class="item-header">
+                <span class="item-title">GreenHorizon Renewables</span>
+                <span class="item-date">Mar 2022 — Dec 2023</span>
+            </div>
+            <span class="item-sub">Data Analyst</span>
+            <ul class="bullet-list">
+                <li>Developed automated Python scripts to analyze energy consumption patterns across 50+ solar farms.</li>
+                <li>Created interactive Power BI dashboards for executive stakeholders to track quarterly ROI.</li>
+                <li>Optimized data cleaning workflows, reducing manual reporting time by 15 hours per week.</li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <div class="item-header">
+                <span class="item-title">Vanguard Creative Agency</span>
+                <span class="item-date">Jun 2020 — Feb 2022</span>
+            </div>
+            <span class="item-sub">UX/UI Designer</span>
+            <ul class="bullet-list">
+                <li>Designed end-to-end user interfaces for mobile e-commerce applications using Figma and Adobe XD.</li>
+                <li>Conducted comprehensive user testing sessions to identify and resolve navigation friction points.</li>
+                <li>Collaborated with frontend teams to ensure design fidelity and responsive CSS implementation.</li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <div class="item-header">
+                <span class="item-title">Starlight Logistics Corp</span>
+                <span class="item-date">Aug 2018 — May 2020</span>
+            </div>
+            <span class="item-sub">Operations Coordinator</span>
+            <ul class="bullet-list">
+                <li>Managed supply chain logistics for regional distribution, overseeing a fleet of 25 vehicles.</li>
+                <li>Implemented a new inventory tracking system that decreased stock discrepancies by 22%.</li>
+                <li>Negotiated contracts with third-party vendors to reduce annual shipping costs by $50,000.</li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <div class="item-header">
+                <span class="item-title">EduTech Innovators</span>
+                <span class="item-date">May 2017 — July 2018</span>
+            </div>
+            <span class="item-sub">Junior Web Developer</span>
+            <ul class="bullet-list">
+                <li>Maintained and updated educational WordPress sites for K-12 institutions.</li>
+                <li>Assisted in the development of custom JavaScript plugins for interactive learning modules.</li>
+                <li>Resolved cross-browser compatibility issues and improved mobile responsiveness.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        
+        <a href="#" class="project-link" target="_blank">
+            <h3>Sentinel Sentinel: AI Intrusion Detection</h3>
+            <p>A real-time network monitoring tool using Scikit-Learn to identify and flag suspicious traffic patterns using anomaly detection.</p>
+            <span class="link-hint">Source Code →</span>
+        </a>
+
+        <a href="#" class="project-link" target="_blank">
+            <h3>OmniStore E-Commerce Engine</h3>
+            <p>A headless commerce platform built with Next.js and Stripe API, featuring a custom inventory management system and micro-frontend architecture.</p>
+            <span class="link-hint">Source Code →</span>
+        </a>
+
+        <a href="#" class="project-link" target="_blank">
+            <h3>Distributed Task Orchestrator</h3>
+            <p>A Go-based job scheduler that manages concurrent task execution across multiple worker nodes using Redis as a message broker.</p>
+            <span class="link-hint">Source Code →</span>
+        </a>
+
+        <a href="#" class="project-link" target="_blank">
+            <h3>AeroGraph: Flight Path Visualizer</h3>
+            <p>A data visualization tool using D3.js and public aviation APIs to map global flight density and optimize fuel-efficient route paths.</p>
+            <span class="link-hint">Source Code →</span>
+        </a>
+
+        <a href="#" class="project-link" target="_blank">
+            <h3>CipherChat: End-to-End Encrypted Messaging</h3>
+            <p>A desktop chat application utilizing RSA encryption and WebSocket communication to ensure private, peer-to-peer data exchange.</p>
+            <span class="link-hint">Source Code →</span>
+        </a>
+    </section>
+    <footer style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 40px 0;">
+        <p>&copy; 2026 John doe • Portfolio</p>
+    </footer>
+</div>
+
+<script>
+    const themeBtn = document.getElementById('theme-btn');
+    const body = document.body;
+    const icon = themeBtn.querySelector('i');
+
+    themeBtn.addEventListener('click', () => {
+        const isDark = body.getAttribute('data-theme') === 'dark';
+        body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        icon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+    });
+
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        body.setAttribute('data-theme', 'dark');
+        icon.className = 'fas fa-sun';
+    }
+</script>
+
+</body>
+</html>
